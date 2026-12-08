@@ -22,6 +22,21 @@ supplementary sections, figures and tables are numbered S1, S2, ….
 
 ---
 
+## Citation
+
+If you use this code, please cite:
+
+```bibtex
+@inproceedings{spector2027fulcrum,
+  title     = {Fulcrum: An autoregressive transformer for realistic soccer match simulation},
+  author    = {Spector, Jonah and Ehlert, Joseph and Kilshaw, Jack and Torricelli, Maddalena and Klein, Brennan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
+
+---
+
 ## Contents
 
 - [Installation](#installation)
@@ -30,7 +45,6 @@ supplementary sections, figures and tables are numbered S1, S2, ….
 - [Reproduction recipe](#reproduction-recipe)
 - [Paper figures and tables](#paper-figures-and-tables)
 - [What is not included](#what-is-not-included)
-- [Citation](#citation)
 - [License](#license)
 
 ---
@@ -375,21 +389,6 @@ python experiments/embedding_audit/build_audit_pkls.py
 
 This regenerates all three files (into `experiments/embedding_audit/data/`)
 from your own processed shards + meta in a couple of minutes.
-
----
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@inproceedings{spector2027fulcrum,
-  title     = {Fulcrum: An autoregressive transformer for realistic soccer match simulation},
-  author    = {Spector, Jonah and Ehlert, Joseph and Kilshaw, Jack and Torricelli, Maddalena and Klein, Brennan},
-  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year      = {2027}
-}
-```
 
 ---
 

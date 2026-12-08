@@ -5,14 +5,17 @@ Mirrors data/get_rare_sequences.py but selects positions by the magnitude of
 their delta_t (top top_pct percentile) instead of rare token types. The output
 JSON has the SAME keys as the rare-event index so RareEventWindowedDataset can
 consume either file unchanged:
-    match_ind        : int  - index of the match in dat['tokens']
+    match_ind        : int  - position of the match in the input dataset index
     rare_event       : str  - token name at the long-delta position (label only)
     rare_event_index : int  - absolute event index within the match
 """
 
 from __future__ import annotations
 
+import argparse
 import random
+import sys
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 import torch
@@ -142,16 +145,65 @@ def build_long_time_index(
     }
 
 
+def load_index_as_dat(index_path: str, meta_path: str) -> Tuple[dict, dict]:
+    """
+    Load every match listed in a dataset index, in index order.
+
+    Returns (dat, meta), where dat["tokens"][i] and dat["delta_t"][i] belong to
+    the i-th match of the index. Match positions in the resulting curriculum
+    index therefore line up with the positions train.py uses when it loads the
+    same index (StatsBombMatchDataset), so an index built from a filtered index
+    (e.g. the held-out index) must be paired with that same filtered index.
+    """
+    repo_root = Path(__file__).resolve().parent.parent
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from data.statsbomb_dataset import StatsBombMatchDataset
+
+    if not Path(index_path).exists():
+        raise FileNotFoundError(f"Index not found: {index_path}")
+    ds = StatsBombMatchDataset(meta_path=Path(meta_path), index_path=Path(index_path))
+    n = len(ds)
+    print(f"Loading {n:,} matches from {index_path}")
+    dat = {
+        "tokens":  [ds.get_tokens(i) for i in range(n)],
+        "delta_t": [ds.get_delta_t(i) for i in range(n)],
+    }
+    return dat, ds.meta
+
+
+def parse_args(default_output: str) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    p.add_argument("--index_path", default="data/processed_fused/statsbomb_entity_active_spatial_index.json",
+                   help="dataset index to build from (use the held-out index for held-out runs)")
+    p.add_argument("--meta_path", default="data/processed_fused/meta_statsbomb_entity_active_spatial.pkl")
+    p.add_argument("--output", default=default_output)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--top_pct", type=float, default=1.0)
+    p.add_argument("--max_total", type=int, default=200_000)
+    return p.parse_args()
+
+
 # ── usage ─────────────────────────────────────────────────────────────────────
+# Full index (base and in-sample models):
+#   python data/get_long_time_sequences.py
+# Held-out index (held-out model):
+#   python data/get_long_time_sequences.py \
+#       --index_path data/processed_fused/statsbomb_holdout_index.json \
+#       --output     data/processed_fused/long_time_index_holdout.json
 
 if __name__ == "__main__":
-    index = json.load(open("statsbomb_index.json"))
-    dat = torch.load("./statsbomb_shards/statsbomb_shard_00000.pt")
-    with open("meta_statsbomb.pkl", "rb") as f:
-        meta = pickle.load(f)
+    args = parse_args("data/processed_fused/long_time_index.json")
+    dat, meta = load_index_as_dat(args.index_path, args.meta_path)
 
-    long_time_index = build_long_time_index(dat, meta, top_pct=1.0)
+    long_time_index = build_long_time_index(
+        dat, meta,
+        top_pct=args.top_pct,
+        max_total=args.max_total,
+        seed=args.seed,
+    )
 
-    with open("long_time_index.json", "w") as f:
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w") as f:
         json.dump(long_time_index, f)
-    print("Wrote long_time_index.json")
+    print(f"Wrote {args.output}")

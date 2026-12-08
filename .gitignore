@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Generated data / outputs (never committed: StatsBomb-licensed or large)
+data/raw/
+data/processed_fused/
+out/
+logs/
+experiments/embedding_audit/data/*.pkl
+*.pt

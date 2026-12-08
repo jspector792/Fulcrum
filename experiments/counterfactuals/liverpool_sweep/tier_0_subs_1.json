@@ -1,0 +1,82 @@
+{
+  "cell_label": "tier_0_subs_1",
+  "out_dir": "out/counterfactuals/liverpool_sweep/tier_0_subs_1",
+  "liverpool_target_lineup": [
+    854,
+    1294,
+    1394,
+    1445,
+    1600,
+    1628,
+    1757,
+    2101,
+    2342,
+    2364,
+    2377
+  ],
+  "liverpool_subs": [
+    [
+      1445,
+      2527
+    ]
+  ],
+  "matches": [
+    {
+      "label": "arsenal",
+      "match_id": "3955984",
+      "opponent_target_lineup": [
+        1424,
+        1533,
+        1688,
+        1816,
+        1869,
+        1871,
+        1893,
+        1943,
+        1944,
+        1999,
+        2130
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "man_city",
+      "match_id": "3955755",
+      "opponent_target_lineup": [
+        1127,
+        1454,
+        1455,
+        1639,
+        1865,
+        2166,
+        2179,
+        2233,
+        2308,
+        2369,
+        2492
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "chelsea",
+      "match_id": "3955705",
+      "opponent_target_lineup": [
+        1915,
+        1928,
+        2041,
+        2053,
+        2108,
+        2151,
+        2170,
+        2246,
+        2341,
+        2343,
+        2413
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "cell_label": "tier_2_subs_4",
+  "out_dir": "out/counterfactuals/liverpool_sweep/tier_2_subs_4",
+  "liverpool_target_lineup": [
+    854,
+    1294,
+    1394,
+    1445,
+    1600,
+    1628,
+    1757,
+    2101,
+    2342,
+    2364,
+    2377
+  ],
+  "liverpool_subs": [
+    [
+      1445,
+      2527
+    ],
+    [
+      2101,
+      2232
+    ],
+    [
+      1600,
+      2157
+    ],
+    [
+      1757,
+      1710
+    ]
+  ],
+  "matches": [
+    {
+      "label": "ipswich",
+      "match_id": "3955856",
+      "opponent_target_lineup": [
+        1377,
+        1911,
+        1967,
+        2270,
+        2478,
+        2479,
+        2480,
+        2481,
+        2482,
+        2483,
+        2484
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "southampton",
+      "match_id": "3955905",
+      "opponent_target_lineup": [
+        1204,
+        1373,
+        1448,
+        1549,
+        1829,
+        2020,
+        2149,
+        2240,
+        2417,
+        2475,
+        2476
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "leicester",
+      "match_id": "3955805",
+      "opponent_target_lineup": [
+        916,
+        1262,
+        1279,
+        1616,
+        1634,
+        1736,
+        2223,
+        2226,
+        2279,
+        2495,
+        2496
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    }
+  ]
+}

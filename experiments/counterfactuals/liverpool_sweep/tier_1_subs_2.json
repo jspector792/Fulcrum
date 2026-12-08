@@ -1,0 +1,86 @@
+{
+  "cell_label": "tier_1_subs_2",
+  "out_dir": "out/counterfactuals/liverpool_sweep/tier_1_subs_2",
+  "liverpool_target_lineup": [
+    854,
+    1294,
+    1394,
+    1445,
+    1600,
+    1628,
+    1757,
+    2101,
+    2342,
+    2364,
+    2377
+  ],
+  "liverpool_subs": [
+    [
+      1445,
+      2527
+    ],
+    [
+      2101,
+      2232
+    ]
+  ],
+  "matches": [
+    {
+      "label": "brentford",
+      "match_id": "3955650",
+      "opponent_target_lineup": [
+        2000,
+        2002,
+        2003,
+        2004,
+        2005,
+        2043,
+        2047,
+        2054,
+        2071,
+        2236,
+        2346
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "bournemouth",
+      "match_id": "3955671",
+      "opponent_target_lineup": [
+        730,
+        1398,
+        2160,
+        2184,
+        2200,
+        2210,
+        2213,
+        2214,
+        2335,
+        2388,
+        2466
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    },
+    {
+      "label": "brighton",
+      "match_id": "3955725",
+      "opponent_target_lineup": [
+        819,
+        929,
+        1466,
+        1838,
+        1914,
+        2079,
+        2176,
+        2191,
+        2292,
+        2489,
+        2490
+      ],
+      "num_events": 4000,
+      "rollouts": 20
+    }
+  ]
+}

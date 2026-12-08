@@ -23,6 +23,6 @@ loss_half_end_weight = 0.0
 loss_seq_id_weight   = 0.0
 
 # ── Rare-event curriculum (fixed 0.5 across the whole run) ──────────────
-rare_index_path            = "data/processed_fused/rare_event_index.json"
+rare_index_path            = "data/processed_fused/rare_event_index_holdout.json"
 rare_mix_schedule_ratios   = [0.5]
 rare_mix_schedule_progress = [1.0]

@@ -28,6 +28,6 @@ rare_mix_schedule_ratios   = [0.0]
 rare_mix_schedule_progress = [1.0]
 
 # ── Long-time-gap curriculum (fixed 0.5 across the whole run) ───────────
-long_index_path            = "data/processed_fused/long_time_index.json"
+long_index_path            = "data/processed_fused/long_time_index_holdout.json"
 long_mix_schedule_ratios   = [0.5]
 long_mix_schedule_progress = [1.0]

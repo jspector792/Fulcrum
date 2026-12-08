@@ -9,6 +9,3 @@ Luís Meireles and João Mendes-Moreira.
 - `lem_core.py` is derived from upstream `lib/lem.py` (vocabulary, MLP, simulator).
   `train_lem.py` follows upstream `0001 Train Tabular LEMs.py`. The other files are new,
   but they are written to work with the derived code, so treat the whole folder as AGPL.
-- To keep FULCRUM's own license separate, this folder is untracked
-  (`.git/info/exclude`), imports nothing from the FULCRUM code and is not imported by it.
-  It shares data files only (raw StatsBomb JSON and index JSON in; CSVs out).

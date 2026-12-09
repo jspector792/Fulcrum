@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper listed under preferred-citation."
+type: software
+title: "Fulcrum: An Autoregressive Transformer for Realistic Soccer Match Simulation"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/jspector792/Fulcrum"
+abstract: >-
+  Code for training and evaluating Fulcrum, a GPT-style causal transformer
+  trained autoregressively on professional soccer event data. Includes the
+  data-preparation pipeline, training configurations for all reported models,
+  rare-event and long-time-gap training curricula, full-match and full-season
+  simulation, counterfactual lineup experiments, embedding analysis, and the
+  Large Events Model baseline. The code is released under the MIT License,
+  except experiments/lem_baseline/, which adapts the Large Events Model and is
+  licensed under the GNU Affero General Public License v3.0. StatsBomb data
+  are not included.
+keywords:
+  - soccer
+  - football
+  - sports analytics
+  - event data
+  - StatsBomb
+  - transformer
+  - autoregressive model
+  - generative model
+  - sequence modeling
+  - match simulation
+  - season simulation
+  - curriculum learning
+  - player embeddings
+  - counterfactual simulation
+authors:
+  - given-names: Jonah
+    family-names: Spector
+    affiliation: "Network Science Institute, Northeastern University"
+  - given-names: Joseph
+    family-names: Ehlert
+    affiliation: "Network Science Institute, Northeastern University"
+  - given-names: Jack
+    family-names: Kilshaw
+    affiliation: "Network Science Institute, Northeastern University"
+  - given-names: Maddalena
+    family-names: Torricelli
+    affiliation: "Network Science Institute, Northeastern University"
+  - given-names: Brennan
+    family-names: Klein
+    affiliation: "Network Science Institute, Northeastern University"
+    email: b.klein@northeastern.edu
+preferred-citation:
+  type: conference-paper
+  title: "Fulcrum: An Autoregressive Transformer for Realistic Soccer Match Simulation"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
+  authors:
+    - given-names: Jonah
+      family-names: Spector
+    - given-names: Joseph
+      family-names: Ehlert
+    - given-names: Jack
+      family-names: Kilshaw
+    - given-names: Maddalena
+      family-names: Torricelli
+    - given-names: Brennan
+      family-names: Klein
